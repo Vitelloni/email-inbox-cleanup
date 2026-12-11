@@ -1,6 +1,6 @@
 ---
 name: email-inbox-cleanup
-description: Clean up an overloaded email inbox and set it up to run itself (audit, unsubscribe, spam safety, bulk archive, labels with filters, settings, security, upkeep). Use when someone asks to clean, declutter, organize or tame their inbox, in Gmail, Outlook or any other provider.
+description: Clean up an overloaded email inbox and set it up to run itself (audit, unsubscribe, spam safety, bulk archive, labels with filters, settings, security, upkeep, weekly check with a short briefing). Use when someone asks to clean, declutter, organize or tame their inbox, or to keep it tidy with a weekly check, in Gmail, Outlook or any other provider.
 ---
 
 # Email inbox cleanup
@@ -96,6 +96,32 @@ Run on request or on a schedule:
 3. Add new senders to the right labels and never-spam rules.
 4. Report what changed. Keep the log current.
 
+## Stage 9. Weekly check and briefing (optional)
+
+Once the main engine runs, offer a scheduled check so the inbox stays tidy without the user doing it.
+
+Set it up with the user:
+1. Ask which day and time it should run, and where the briefing goes (the chat, a draft to themselves, a document).
+2. Ask what counts as important to them and what they want flagged. Don't assume or suggest from what you saw in their mail.
+3. Create the schedule with what the platform offers (a scheduled task or routine). Write into its prompt exactly what a run may and may not do, because no one watches it run.
+
+Each run looks at mail since the last run and may only:
+- Apply existing labels to mail the filters missed, following the same rules.
+- Archive new mail from senders the user already chose to treat as promo.
+- Flag senders it is unsure about, without touching their mail.
+
+A run never deletes, unsubscribes, sends mail, or changes filters or settings. It proposes those instead, and they happen only after the user says yes.
+
+The briefing is short, in this order:
+1. Mail that needs a reply or an action.
+2. Deadlines and appointments coming up.
+3. Bills and payments due.
+4. Security alerts (one-time codes left out).
+5. Proposals: senders to unsubscribe from or filter, filters that leaked. Each needs a yes.
+6. What the run did, with counts.
+
+The user can tune what gets flagged at any time. Record each change in the log so the next run follows it.
+
 ## Gmail specifics
 
 - **Search operators:** `in:inbox`, `category:primary|promotions|social|updates|forums`, `is:unread`, `is:starred`, `from:`, `subject:`, `older_than:`, `newer_than:`, `label:`, `-` to exclude, `{a b}` or `OR` for any-of, `( )` for grouping.
@@ -105,6 +131,7 @@ Run on request or on a schedule:
 - **Labels:** applied by a filter, or via the API connector for past mail. A label color helps alerts stand out.
 - **Settings:** signature and undo send (up to 30 seconds) under Settings > See all settings > General.
 - **Security:** Google Password Manager > Password Checkup, after the user signs in.
+- **Weekly run:** the connector is enough for it: archiving means removing the Inbox label, and labels can be applied to single threads.
 - **Connector limits:** the Gmail connector can't create filters, change settings, unsubscribe or search Spam. Claude does those in Gmail in the browser.
 
 ## Hand-off
