@@ -1,7 +1,5 @@
 # Email inbox cleanup skill
 
-[![Security: A — Skills Directory](https://www.skillsdirectory.com/api/skills/vitelloni-email-inbox-cleanup/badge)](https://www.skillsdirectory.com/skills/vitelloni-email-inbox-cleanup)
-
 A Claude skill for cleaning up an overloaded email inbox and keeping it tidy: audit, unsubscribe, spam safety, bulk archive, labels with filters, settings, security check, upkeep, and an optional weekly check with a short briefing on the day you choose.
 
 Provider-neutral, with a Gmail section. Built from a real cleanup.
